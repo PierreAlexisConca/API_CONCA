@@ -1,0 +1,38 @@
+<div class="container">
+
+  <h1>{{ titulo }}</h1>
+
+  <!-- ERROR -->
+  <p *ngIf="error" class="error">{{ error }}</p>
+
+  <!-- TABLA -->
+  <table *ngIf="posts.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let post of postsPaginados">
+        <td>{{ post.id }}</td>
+        <td>{{ post.title }}</td>
+        <td>{{ post.body }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<div class="paginacion">
+  <button (click)="paginaAnterior()" [disabled]="paginaActual === 1">
+    ← Anterior
+  </button>
+
+  <span>Página {{ paginaActual }} de {{ totalPaginas }}</span>
+
+  <button (click)="siguientePagina()" [disabled]="paginaActual === totalPaginas">
+    Siguiente →
+  </button>
+</div>
